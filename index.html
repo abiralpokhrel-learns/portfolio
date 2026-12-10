@@ -1541,7 +1541,7 @@
         <button class="chip" type="button" data-filter="quality" aria-pressed="false">Data Quality</button>
         <button class="chip" type="button" data-filter="engine" aria-pressed="false">Engines</button>
       </div>
-      <p id="filter-status" class="controls-label" aria-live="polite" style="margin:6px 0 0">Showing all four stories</p>
+      <p id="filter-status" class="controls-label" aria-live="polite" style="margin:6px 0 0">Showing all five stories</p>
 
       <div class="story-grid">
         <article class="story" data-cat="pipeline">
@@ -1627,6 +1627,19 @@
           </figure>
           <p class="flow"><b>Parquet</b><span class="arr">&rarr;</span> SQL parser <span class="arr">&rarr;</span> <b>planner</b> pushdown + pruning <span class="arr">&rarr;</span> vectorized batches <span class="arr">&rarr;</span> <b>DuckDB-checked</b></p>
           <p class="continued"><a href="https://github.com/abiralpokhrel-learns/query-engine">Continued on GitHub &rarr;</a></p>
+        </article>
+
+        <article class="story story-wide" data-cat="quality">
+          <p class="kicker">Simulation &mdash; Python</p>
+          <h3>simharness: Replay the Bad Day, Exactly</h3>
+          <p class="deck">A deterministic simulation harness for data pipelines. It records real Kafka and Postgres traffic, then replays it offline under a virtual clock, so a failure can be rerun until it makes sense.</p>
+          <div class="quick-stats"><span>371 tests</span><span>Zero runtime dependencies</span><span>Zero users, stated plainly</span></div>
+          <div class="body-copy">
+            <p>Virtual clock, simulated network and disk, fault injection, and replay with trace hashes. The same inputs produce the same run, every time, which is the whole point.</p>
+            <p>Finished engineering, unproven product. No team has replayed a real bad day on it yet, and the README says so.</p>
+          </div>
+          <p class="flow"><b>Record</b> Kafka + Postgres <span class="arr">&rarr;</span> replay offline <span class="arr">&rarr;</span> <b>faults injected</b> <span class="arr">&rarr;</span> trace hash checked</p>
+          <p class="continued"><a href="https://github.com/abiralpokhrel-learns/simharness">Continued on GitHub &rarr;</a></p>
         </article>
       </div>
 
@@ -2071,7 +2084,7 @@
               var show=(f==='all'||s.getAttribute('data-cat')===f);
               s.classList.toggle('is-hidden',!show); if(show)n++;
             });
-            if(status) status.textContent = f==='all' ? 'Showing all four stories' : ('Showing '+n+' stor'+(n===1?'y':'ies')+' — tap All work to reset');
+            if(status) status.textContent = f==='all' ? 'Showing all five stories' : ('Showing '+n+' stor'+(n===1?'y':'ies')+' — tap All work to reset');
           });
         });
         // Pipeline explorer
